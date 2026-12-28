@@ -42,6 +42,11 @@ export async function uploadCmsImage(
       contentType: file.type || 'image/jpeg',
       cacheControl: 'public,max-age=31536000,immutable',
     })
+    console.info('[CMS] Firebase Storage upload complete', {
+      path,
+      size: file.size,
+      contentType: file.type,
+    })
   } catch (err) {
     const code =
       typeof err === 'object' && err !== null && 'code' in err
@@ -78,8 +83,18 @@ export async function uploadCmsImage(
       labelEn: file.name.replace(/\.[^.]+$/, '') || 'Uploaded image',
       hidden: false,
     })
+    window.dispatchEvent(new Event('saedni-media-catalog-change'))
+    console.info('[CMS] Uploaded image registered in mediaLibrary', {
+      id,
+      url,
+    })
   } catch (err) {
-    console.warn('تم رفع الملف لكن تعذر تسجيله في معرض الأدمن', err)
+    console.error('[CMS] Upload succeeded but mediaLibrary registration failed', err)
+    throw new Error(
+      err instanceof Error
+        ? `تم رفع الملف إلى Storage، لكن تعذر تسجيله في معرض المرفوعات: ${err.message}`
+        : 'تم رفع الملف إلى Storage، لكن تعذر تسجيله في معرض المرفوعات',
+    )
   }
 
   return url

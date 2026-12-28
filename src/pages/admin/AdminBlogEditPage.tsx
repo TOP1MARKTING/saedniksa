@@ -129,8 +129,12 @@ export function AdminBlogEditPage() {
       ? `<figcaption class="mt-2 text-sm text-muted">${imgCaption}</figcaption>`
       : ''
     const html = `<figure class="my-6"><img src="${url}" alt="${alt}" class="w-full rounded-xl" />${caption}</figure>`
-    if (atEnd) set('contentHtmlAr', `${form.contentHtmlAr}\n${html}`)
-    else insertAtCursor(html)
+    if (atEnd) {
+      setForm((prev) => ({ ...prev, contentHtmlAr: `${prev.contentHtmlAr}\n${html}` }))
+      setSaved(false)
+    } else {
+      insertAtCursor(html)
+    }
     setImgAlt('')
     setImgCaption('')
     setPendingGallerySrc('')

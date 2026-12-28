@@ -193,6 +193,10 @@ export function CmsProvider({ children }: { children: ReactNode }) {
 
       void readOnce(articlesRef, 'articles')
         .then((snap) => {
+          console.info('[CMS] Firestore articles read', {
+            collection: 'articles',
+            count: snap.docs.length,
+          })
           const list = mapArticles(toQueryDocs(snap.docs))
           setArticles(list)
           if (list.length) saveCmsArticles(list)
@@ -200,9 +204,11 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           setCmsError('')
         })
         .catch((err) => {
-          console.error(err)
+          console.error('[CMS] Firestore articles read failed', {
+            collection: 'articles',
+            error: err,
+          })
           setCmsError(err instanceof Error ? err.message : 'تعذر قراءة المقالات من Firestore')
-          setArticles(publicOnlyArticles(loadCmsArticles()))
           setArticlesReady(true)
         })
     }
@@ -262,9 +268,12 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           clearRetry()
         },
         (err) => {
-          console.error(err)
+          console.error('[CMS] Firestore articles snapshot failed', {
+            collection: 'articles',
+            error: err,
+          })
           setCmsError(err.message)
-          setArticles(publicOnlyArticles(loadCmsArticles()))
+          if (!admin) setArticles(publicOnlyArticles(loadCmsArticles()))
           setCmsSource('local')
           setArticlesReady(true)
           clearRetry()
