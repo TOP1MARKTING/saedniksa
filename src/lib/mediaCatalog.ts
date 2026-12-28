@@ -15,6 +15,19 @@ function notify() {
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 
+const LOCAL_UPLOADS_KEY = 'saedni_media_uploads_v1'
+
+function readLocalUploads(): MediaAsset[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOCAL_UPLOADS_KEY) || '[]')
+    return Array.isArray(saved)
+      ? saved.filter((item): item is MediaAsset => Boolean(item?.id && item?.src))
+      : []
+  } catch {
+    return []
+  }
+}
+
 export function getActiveMediaLibrary(): MediaAsset[] {
   return snapshotMedia()
 }
@@ -62,6 +75,7 @@ async function fetchAdminMedia(): Promise<MediaAsset[]> {
   }
   if (!snap) throw lastError instanceof Error ? lastError : new Error('تعذر تحميل معرض الصور')
 
+  const localUploads = readLocalUploads()
   if (snap.empty) {
     const { mediaLibrary } = await import('@/data/mediaLibrary')
     const { doc, writeBatch } = await import('firebase/firestore')
@@ -70,9 +84,9 @@ async function fetchAdminMedia(): Promise<MediaAsset[]> {
       batch.set(doc(getDb(), 'mediaLibrary', asset.id), { ...asset, hidden: false })
     }
     await batch.commit()
-    return mediaLibrary
+    return [...localUploads, ...mediaLibrary]
   }
-  return snap.docs
+  const cloud = snap.docs
     .map((item) => {
       const data = item.data() as MediaAsset & { hidden?: boolean }
       return {
@@ -87,6 +101,8 @@ async function fetchAdminMedia(): Promise<MediaAsset[]> {
       }
     })
     .filter((item) => item.src && !item.hidden)
+  const cloudIds = new Set(cloud.map((item) => item.id))
+  return [...localUploads.filter((item) => !cloudIds.has(item.id)), ...cloud]
 }
 
 /** Live list for admin gallery / picker — reads the same store the build syncs. */

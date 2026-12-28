@@ -35,6 +35,7 @@ export function AdminBlogEditPage() {
   const {
     articles,
     services,
+    cmsReady,
     upsertArticle,
     createBlankArticle,
     getArticleBySlug,
@@ -50,6 +51,9 @@ export function AdminBlogEditPage() {
   )
 
   const [form, setForm] = useState<CmsArticle>(() => existing || createBlankArticle())
+  const [articleLoading, setArticleLoading] = useState(!isNew && !existing)
+  const [articleMissing, setArticleMissing] = useState(false)
+  const hydratedArticleIdRef = useRef('')
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
   const [linkText, setLinkText] = useState('')
@@ -67,7 +71,70 @@ export function AdminBlogEditPage() {
     void listRevisions('articles', form.id).then(setRevisions).catch(() => setRevisions([]))
   }, [form.id, isNew, saved, saveState])
 
-  if (!isNew && !existing) return <Navigate to="/admin/blog" replace />
+  useEffect(() => {
+    if (isNew) {
+      setArticleLoading(false)
+      return
+    }
+    if (existing) {
+      if (hydratedArticleIdRef.current !== existing.id) {
+        hydratedArticleIdRef.current = existing.id
+        setForm(existing)
+      }
+      setArticleLoading(false)
+      setArticleMissing(false)
+    }
+  }, [isNew, existing])
+
+  useEffect(() => {
+    if (isNew || existing || !cmsReady) return
+    let cancelled = false
+    setArticleLoading(true)
+    setArticleMissing(false)
+    void (async () => {
+      try {
+        const [{ getDb }, { doc, getDoc }, { normalizeArticle }] = await Promise.all([
+          import('@/lib/firebase'),
+          import('firebase/firestore'),
+          import('@/lib/cms'),
+        ])
+        const snap = await getDoc(doc(getDb(), 'articles', articleId || ''))
+        if (cancelled) return
+        if (!snap.exists()) {
+          setArticleMissing(true)
+          setArticleLoading(false)
+          return
+        }
+        const data = snap.data() as CmsArticle
+        const article = normalizeArticle({ ...data, id: data.id || snap.id })
+        hydratedArticleIdRef.current = article.id
+        setForm(article)
+        setArticleLoading(false)
+      } catch (err) {
+        console.error('[CMS] Direct article read failed', {
+          collection: 'articles',
+          id: articleId,
+          error: err,
+        })
+        if (!cancelled) {
+          setArticleMissing(true)
+          setArticleLoading(false)
+        }
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [articleId, cmsReady, existing, isNew])
+
+  if (!isNew && articleMissing) return <Navigate to="/admin/blog" replace />
+  if (!isNew && articleLoading) {
+    return (
+      <div className="rounded-2xl border border-line bg-surface px-5 py-10 text-center text-sm font-bold text-muted">
+        جاري تحميل المقال…
+      </div>
+    )
+  }
 
   const set = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K]) => {
     setSaved(false)

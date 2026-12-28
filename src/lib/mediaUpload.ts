@@ -73,7 +73,7 @@ export async function uploadCmsImage(
     const { getDb } = await import('@/lib/firebase')
     const { doc, setDoc } = await import('firebase/firestore')
     const id = `uploaded-${stamp}-${Math.random().toString(36).slice(2, 8)}`
-    await setDoc(doc(getDb(), 'mediaLibrary', id), {
+    const asset = {
       id,
       src: url,
       group: 'uploads',
@@ -82,7 +82,20 @@ export async function uploadCmsImage(
       labelAr: file.name.replace(/\.[^.]+$/, '') || 'صورة مرفوعة',
       labelEn: file.name.replace(/\.[^.]+$/, '') || 'Uploaded image',
       hidden: false,
-    })
+    }
+    try {
+      await setDoc(doc(getDb(), 'mediaLibrary', id), asset)
+    } catch (err) {
+      console.warn('[CMS] Firestore media registration unavailable; using local upload fallback', err)
+    }
+    const fallbackKey = 'saedni_media_uploads_v1'
+    try {
+      const saved = JSON.parse(localStorage.getItem(fallbackKey) || '[]') as typeof asset[]
+      const next = [asset, ...saved.filter((item) => item.id !== id)].slice(0, 100)
+      localStorage.setItem(fallbackKey, JSON.stringify(next))
+    } catch (err) {
+      console.warn('[CMS] Could not persist local media fallback', err)
+    }
     window.dispatchEvent(new Event('saedni-media-catalog-change'))
     console.info('[CMS] Uploaded image registered in mediaLibrary', {
       id,

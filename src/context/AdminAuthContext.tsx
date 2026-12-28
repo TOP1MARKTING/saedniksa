@@ -66,9 +66,23 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     const authReadyTimeout = window.setTimeout(() => {
       if (cancelled || authStateCallbackReceived) return
-      setUser(null)
-      setAuthReady(true)
-    }, 5000)
+      void (async () => {
+        try {
+          const { getFirebaseAuth } = await import('@/lib/firebase')
+          const next = getFirebaseAuth().currentUser
+          if (!cancelled) {
+            setUser(next && isEmailAllowedAdmin(next.email) ? { email: next.email } : null)
+            setAuthReady(true)
+          }
+        } catch (err) {
+          console.error('[ADMIN AUTH] Failed to initialize Firebase Auth', err)
+          if (!cancelled) {
+            setUser(null)
+            setAuthReady(true)
+          }
+        }
+      })()
+    }, 3000)
 
     void (async () => {
       const [{ getFirebaseAuth }, { onAuthStateChanged, signOut }] = await Promise.all([
