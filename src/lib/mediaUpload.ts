@@ -37,10 +37,24 @@ export async function uploadCmsImage(
   if (!auth.currentUser) {
     throw new Error('يلزم تسجيل دخول الأدمن قبل رفع الصورة')
   }
-  await uploadBytes(storageRef, file, {
-    contentType: file.type || 'image/jpeg',
-    cacheControl: 'public,max-age=31536000,immutable',
-  })
+  try {
+    await uploadBytes(storageRef, file, {
+      contentType: file.type || 'image/jpeg',
+      cacheControl: 'public,max-age=31536000,immutable',
+    })
+  } catch (err) {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code: unknown }).code)
+        : ''
+    if (code === 'storage/unauthorized') {
+      throw new Error('رفع الصور مرفوض: يلزم تسجيل دخول الأدمن ونشر قواعد Storage الجديدة')
+    }
+    if (code === 'storage/canceled') {
+      throw new Error('تم إلغاء رفع الصورة')
+    }
+    throw err instanceof Error ? err : new Error('تعذر رفع الصورة إلى Firebase Storage')
+  }
   let url = ''
   try {
     url = await getDownloadURL(storageRef)

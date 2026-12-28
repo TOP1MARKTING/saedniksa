@@ -62,6 +62,13 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     let cancelled = false
     let unsub: (() => void) | undefined
+    let authStateCallbackReceived = false
+
+    const authReadyTimeout = window.setTimeout(() => {
+      if (cancelled || authStateCallbackReceived) return
+      setUser(null)
+      setAuthReady(true)
+    }, 5000)
 
     void (async () => {
       const [{ getFirebaseAuth }, { onAuthStateChanged, signOut }] = await Promise.all([
@@ -72,6 +79,8 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       const auth = getFirebaseAuth()
       unsub = onAuthStateChanged(auth, async (next) => {
         if (cancelled) return
+        authStateCallbackReceived = true
+        window.clearTimeout(authReadyTimeout)
         if (next && !isEmailAllowedAdmin(next.email)) {
           try {
             await signOut(auth)
@@ -89,6 +98,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true
+      window.clearTimeout(authReadyTimeout)
       unsub?.()
     }
   }, [onAdmin])
