@@ -151,6 +151,62 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       ? collection(db, COL.articles)
       : query(collection(db, COL.articles), where('status', '==', 'published'))
 
+    const { getDocs } = await import('firebase/firestore')
+    const readOnce = async (ref: typeof servicesRef, kind: 'services' | 'articles') => {
+      let lastError: unknown
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const snap = await Promise.race([
+            getDocs(ref),
+            new Promise<never>((_, reject) =>
+              setTimeout(() => reject(new Error(`انتهت مهلة قراءة ${kind}`)), 12000),
+            ),
+          ])
+          return snap
+        } catch (err) {
+          lastError = err
+          if (attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)))
+          }
+        }
+      }
+      throw lastError instanceof Error ? lastError : new Error(`تعذر قراءة ${kind}`)
+    }
+
+    if (admin) {
+      void readOnce(servicesRef, 'services')
+        .then((snap) => {
+          const list = mapServices(toQueryDocs(snap.docs))
+          if (list.length) {
+            setServices(list)
+            saveCmsServices(list)
+            setCmsSource('firebase')
+          }
+          setServicesReady(true)
+          setCmsError('')
+        })
+        .catch((err) => {
+          console.error(err)
+          setCmsError(err instanceof Error ? err.message : 'تعذر قراءة المهن من Firestore')
+          setServicesReady(true)
+        })
+
+      void readOnce(articlesRef, 'articles')
+        .then((snap) => {
+          const list = mapArticles(toQueryDocs(snap.docs))
+          setArticles(list)
+          if (list.length) saveCmsArticles(list)
+          setArticlesReady(true)
+          setCmsError('')
+        })
+        .catch((err) => {
+          console.error(err)
+          setCmsError(err instanceof Error ? err.message : 'تعذر قراءة المقالات من Firestore')
+          setArticles(publicOnlyArticles(loadCmsArticles()))
+          setArticlesReady(true)
+        })
+    }
+
     unsubs.current.push(
       onSnapshot(
         servicesRef,

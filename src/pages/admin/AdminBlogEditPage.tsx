@@ -60,6 +60,7 @@ export function AdminBlogEditPage() {
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [galleryMode, setGalleryMode] = useState<'inline' | 'cover'>('inline')
   const [pendingGallerySrc, setPendingGallerySrc] = useState('')
+  const [uploadingImage, setUploadingImage] = useState(false)
 
   useEffect(() => {
     if (!form.id || isNew) return
@@ -142,11 +143,14 @@ export function AdminBlogEditPage() {
     }
     if (!file) return
     try {
+      setUploadingImage(true)
       setError('')
       const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
       insertImageHtml(url, atEnd)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'تعذر رفع الصورة')
+    } finally {
+      setUploadingImage(false)
     }
   }
 
@@ -476,26 +480,28 @@ export function AdminBlogEditPage() {
                 variant="outline"
                 size="sm"
                 className="rounded-xl"
+                disabled={uploadingImage}
                 onClick={async () => {
                   const input = document.getElementById('inline-image') as HTMLInputElement | null
                   const file = input?.files?.[0] || null
                   await insertImage(file, false)
                 }}
               >
-                إدراج عند المؤشر
+                {uploadingImage ? 'جارٍ رفع الصورة…' : 'إدراج عند المؤشر'}
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 className="rounded-xl"
+                disabled={uploadingImage}
                 onClick={async () => {
                   const input = document.getElementById('inline-image') as HTMLInputElement | null
                   const file = input?.files?.[0] || null
                   await insertImage(file, true)
                 }}
               >
-                إدراج في نهاية المقال
+                {uploadingImage ? 'جارٍ رفع الصورة…' : 'إدراج في نهاية المقال'}
               </Button>
             </div>
           </div>

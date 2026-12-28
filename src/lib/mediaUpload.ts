@@ -1,5 +1,7 @@
 import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage'
+import { firebaseConfig } from '@/lib/firebaseConfig'
 import { getFirebaseApp, isFirebaseConfigured } from '@/lib/firebase'
+import { getFirebaseAuth } from '@/lib/firebase'
 
 function extFromFile(file: File) {
   const fromName = file.name.split('.').pop()?.toLowerCase()
@@ -26,16 +28,27 @@ export async function uploadCmsImage(
     throw new Error('حجم الصورة كبير — استخدم صورة أصغر من 4.5 ميجا')
   }
 
-  const storage = getStorage(getFirebaseApp())
+  const storage = getStorage(getFirebaseApp(), firebaseConfig.storageBucket)
   const stamp = Date.now().toString(36)
   const cleanFolder = folder.replace(/[^a-zA-Z0-9/_-]+/g, '-').replace(/^\/+|\/+$/g, '')
   const path = `cms/${cleanFolder}/${stamp}-${Math.random().toString(36).slice(2, 8)}.${extFromFile(file)}`
   const storageRef = ref(storage, path)
+  const auth = getFirebaseAuth()
+  if (!auth.currentUser) {
+    throw new Error('يلزم تسجيل دخول الأدمن قبل رفع الصورة')
+  }
   await uploadBytes(storageRef, file, {
     contentType: file.type || 'image/jpeg',
     cacheControl: 'public,max-age=31536000,immutable',
   })
-  const url = await getDownloadURL(storageRef)
+  let url = ''
+  try {
+    url = await getDownloadURL(storageRef)
+  } catch (err) {
+    console.warn('تم رفع الصورة لكن تعذر إنشاء download URL، سيتم استخدام رابط Storage المباشر', err)
+    const bucket = firebaseConfig.storageBucket || 'khadmat-5c5be.firebasestorage.app'
+    url = `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(path)}?alt=media`
+  }
 
   try {
     const { getDb } = await import('@/lib/firebase')
