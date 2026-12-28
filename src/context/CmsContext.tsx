@@ -105,10 +105,19 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const [saveError, setSaveError] = useState('')
   const [isAdminSession, setIsAdminSession] = useState(false)
   const unsubs = useRef<Array<() => void>>([])
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const clearListeners = () => {
+    clearRetry()
     for (const u of unsubs.current) u()
     unsubs.current = []
+  }
+
+  const clearRetry = () => {
+    if (retryTimer.current) {
+      clearTimeout(retryTimer.current)
+      retryTimer.current = null
+    }
   }
 
   const attachListeners = useCallback(async (admin: boolean) => {
@@ -162,6 +171,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           }
           setCmsError('')
           setServicesReady(true)
+          clearRetry()
         },
         (err) => {
           console.error(err)
@@ -169,6 +179,11 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           setServices(getSeedCmsServices())
           setCmsSource('local')
           setServicesReady(true)
+          clearRetry()
+          retryTimer.current = setTimeout(() => {
+            retryTimer.current = null
+            void attachListeners(admin)
+          }, 5000)
         },
       ),
     )
@@ -188,6 +203,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           }
           setCmsError('')
           setArticlesReady(true)
+          clearRetry()
         },
         (err) => {
           console.error(err)
@@ -195,6 +211,11 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           setArticles(publicOnlyArticles(loadCmsArticles()))
           setCmsSource('local')
           setArticlesReady(true)
+          clearRetry()
+          retryTimer.current = setTimeout(() => {
+            retryTimer.current = null
+            void attachListeners(admin)
+          }, 5000)
         },
       ),
     )

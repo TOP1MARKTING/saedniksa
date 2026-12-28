@@ -1,4 +1,4 @@
-export type MediaGroupId = 'brand' | 'cities' | 'hero' | 'services' | 'team'
+export type MediaGroupId = 'brand' | 'cities' | 'hero' | 'services' | 'team' | 'uploads'
 
 export type MediaAsset = {
   id: string
@@ -16,6 +16,7 @@ export const mediaGroups: { id: MediaGroupId; nameAr: string; nameEn: string }[]
   { id: 'services', nameAr: 'المهن', nameEn: 'Services' },
   { id: 'team', nameAr: 'عمال المهن', nameEn: 'Trade workers' },
   { id: 'cities', nameAr: 'المدن', nameEn: 'Cities' },
+  { id: 'uploads', nameAr: 'المرفوعات', nameEn: 'Uploads' },
 ]
 
 export const mediaLibrary: MediaAsset[] = [

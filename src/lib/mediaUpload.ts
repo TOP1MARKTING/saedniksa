@@ -35,5 +35,25 @@ export async function uploadCmsImage(
     contentType: file.type || 'image/jpeg',
     cacheControl: 'public,max-age=31536000,immutable',
   })
-  return getDownloadURL(storageRef)
+  const url = await getDownloadURL(storageRef)
+
+  try {
+    const { getDb } = await import('@/lib/firebase')
+    const { doc, setDoc } = await import('firebase/firestore')
+    const id = `uploaded-${stamp}-${Math.random().toString(36).slice(2, 8)}`
+    await setDoc(doc(getDb(), 'mediaLibrary', id), {
+      id,
+      src: url,
+      group: 'uploads',
+      groupAr: 'مرفوعات لوحة التحكم',
+      groupEn: 'Admin uploads',
+      labelAr: file.name.replace(/\.[^.]+$/, '') || 'صورة مرفوعة',
+      labelEn: file.name.replace(/\.[^.]+$/, '') || 'Uploaded image',
+      hidden: false,
+    })
+  } catch (err) {
+    console.warn('تم رفع الملف لكن تعذر تسجيله في معرض الأدمن', err)
+  }
+
+  return url
 }

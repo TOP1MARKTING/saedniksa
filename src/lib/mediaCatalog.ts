@@ -49,7 +49,19 @@ async function fetchAdminMedia(): Promise<MediaAsset[]> {
   if (!isFirebaseConfigured()) return snapshotMedia()
   const { getDb } = await import('@/lib/firebase')
   const { collection, getDocs } = await import('firebase/firestore')
-  const snap = await getDocs(collection(getDb(), 'mediaLibrary'))
+  let lastError: unknown
+  let snap: Awaited<ReturnType<typeof getDocs>> | null = null
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      snap = await getDocs(collection(getDb(), 'mediaLibrary'))
+      break
+    } catch (err) {
+      lastError = err
+      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)))
+    }
+  }
+  if (!snap) throw lastError instanceof Error ? lastError : new Error('تعذر تحميل معرض الصور')
+
   if (snap.empty) {
     const { mediaLibrary } = await import('@/data/mediaLibrary')
     const { doc, writeBatch } = await import('firebase/firestore')

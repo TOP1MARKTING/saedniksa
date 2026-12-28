@@ -2,15 +2,15 @@
   "urls": [
     {
       "path": "/",
-      "lastmod": "2026-12-15"
+      "lastmod": "2026-12-23"
     },
     {
       "path": "/services",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/locations",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-11-18"
     },
     {
       "path": "/about",
@@ -22,15 +22,19 @@
     },
     {
       "path": "/blog",
-      "lastmod": "2026-12-15"
+      "lastmod": "2026-12-23"
     },
     {
       "path": "/privacy",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-11-18"
     },
     {
       "path": "/terms",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-11-18"
+    },
+    {
+      "path": "/services/air-conditioning",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/services/apartment-finishing",
@@ -41,12 +45,44 @@
       "lastmod": "2026-12-14"
     },
     {
+      "path": "/services/ceramic-installation",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/commercial-maintenance",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/electrical",
+      "lastmod": "2026-12-15"
+    },
+    {
       "path": "/services/facility-management",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/services/furniture-assembly",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/furniture-moving",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/general-contracting",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/gypsum-board",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/home-cleaning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/landscaping",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/services/leak-detection",
@@ -58,11 +94,27 @@
     },
     {
       "path": "/services/office-cleaning",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/office-relocation",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/packing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/services/painting",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/pest-control",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/plumbing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/services/post-construction-cleaning",
@@ -73,8 +125,20 @@
       "lastmod": "2026-12-14"
     },
     {
+      "path": "/services/storage",
+      "lastmod": "2026-12-15"
+    },
+    {
       "path": "/services/upholstery-cleaning",
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/water-tank-cleaning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/services/waterproofing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/locations/riyadh",
@@ -173,164 +237,312 @@
       "lastmod": "2026-12-07"
     },
     {
-      "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
-      "lastmod": "2026-12-14"
+      "path": "/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان",
+      "lastmod": "2026-12-23"
+    },
+    {
+      "path": "/blog/sakaka-leak-detection-guide",
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/تركيب-بلاط-وسيراميك-في-بريدة",
-      "lastmod": "2026-12-12"
+      "lastmod": "2026-12-21"
+    },
+    {
+      "path": "/blog/dhahran-cleaning-company-guide",
+      "lastmod": "2026-12-21"
+    },
+    {
+      "path": "/blog/معلم-دهانات-في-بريدة",
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/فك-وتركيب-أثاث-في-بريدة",
-      "lastmod": "2026-12-12"
-    },
-    {
-      "path": "/blog/تنظيف-خزانات-المياه-في-بريدة",
-      "lastmod": "2026-12-12"
-    },
-    {
-      "path": "/blog/تسريب-المياه-في-المنزل-كيف-تكشفه-في-السعودية",
-      "lastmod": "2026-12-09"
-    },
-    {
-      "path": "/blog/عزل-أسطح-في-بريدة",
-      "lastmod": "2026-12-09"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/تكييف-وتبريد-في-بريدة",
-      "lastmod": "2026-12-09"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/مكافحة-حشرات-في-بريدة",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/دهانات-وديكورات-في-بريدة",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/تسليك-مجاري-وسباكة-في-بريدة",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-21"
     },
     {
-      "path": "/blog/تغليف-الأثاث-والأجهزة-والأواني-في-السعودية",
-      "lastmod": "2026-12-07"
+      "path": "/blog/تنظيف-خزانات-المياه-في-بريدة",
+      "lastmod": "2026-12-21"
     },
     {
-      "path": "/blog/تكلفة-تشطيب-الشقة-في-السعودية",
-      "lastmod": "2026-12-07"
+      "path": "/blog/تشطيب-شقق-في-بريدة",
+      "lastmod": "2026-12-21"
     },
     {
-      "path": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/blog/نقل-العفش-بدون-كسر-خطوات-النقل-في-السعودية",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية",
-      "lastmod": "2026-12-03"
-    },
-    {
-      "path": "/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية",
-      "lastmod": "2026-12-03"
-    },
-    {
-      "path": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية",
-      "lastmod": "2026-12-03"
-    },
-    {
-      "path": "/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية",
-      "lastmod": "2026-12-02"
+      "path": "/blog/عزل-أسطح-في-بريدة",
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية",
-      "lastmod": "2026-12-02"
+      "lastmod": "2026-12-18"
     },
     {
-      "path": "/blog/أنواع-الدهانات-الداخلية-والخارجية-الفرق-بينها",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/السيراميك-أم-البورسلان-لأرضية-البيت",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/كيف-تختار-المقاول-المناسب-قبل-التعاقد",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/أخطاء-تشطيب-الشقة-في-السعودية",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/مراحل-تشطيب-الشقة-بالترتيب-الصحيح-في-السعودية",
-      "lastmod": "2026-12-01"
-    },
-    {
-      "path": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية",
-      "lastmod": "2026-12-01"
+      "path": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية",
+      "lastmod": "2026-12-18"
     },
     {
       "path": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية",
-      "lastmod": "2026-12-01"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/مراحل-تشطيب-الشقة-بالترتيب-الصحيح-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/أخطاء-تشطيب-الشقة-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/كيف-تختار-المقاول-المناسب-قبل-التعاقد",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/السيراميك-أم-البورسلان-لأرضية-البيت",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/أنواع-الدهانات-الداخلية-والخارجية-الفرق-بينها",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/نقل-العفش-بدون-كسر-خطوات-النقل-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/تكلفة-تشطيب-الشقة-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/تغليف-الأثاث-والأجهزة-والأواني-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/تسريب-المياه-في-المنزل-كيف-تكشفه-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/riyadh/plumbing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/sa/riyadh/painting",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/riyadh/air-conditioning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/riyadh/home-cleaning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/riyadh/furniture-moving",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/sa/riyadh/apartment-finishing",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/riyadh/general-contracting",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/riyadh/pest-control",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/jeddah/plumbing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/sa/jeddah/painting",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/jeddah/air-conditioning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/jeddah/home-cleaning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/jeddah/furniture-moving",
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/sa/jeddah/apartment-finishing",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/jeddah/general-contracting",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/jeddah/pest-control",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/plumbing",
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/sa/makkah/painting",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/air-conditioning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/home-cleaning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/furniture-moving",
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/sa/makkah/apartment-finishing",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/general-contracting",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/makkah/pest-control",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/plumbing",
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/sa/madinah/painting",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/air-conditioning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/home-cleaning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/furniture-moving",
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/sa/madinah/apartment-finishing",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/general-contracting",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/madinah/pest-control",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/dammam/plumbing",
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/sa/dammam/painting",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/dammam/air-conditioning",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "path": "/sa/dammam/home-cleaning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/dammam/furniture-moving",
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/sa/dammam/apartment-finishing",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/dammam/general-contracting",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/dammam/pest-control",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/dhahran/water-tank-cleaning",
+      "lastmod": "2026-12-16"
+    },
+    {
+      "path": "/sa/al-baha/pest-control",
+      "lastmod": "2026-12-19"
+    },
+    {
+      "path": "/sa/jeddah/water-tank-cleaning",
+      "lastmod": "2026-12-16"
     }
   ]
 }

@@ -141,8 +141,13 @@ export function AdminBlogEditPage() {
       return
     }
     if (!file) return
-    const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
-    insertImageHtml(url, atEnd)
+    try {
+      setError('')
+      const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
+      insertImageHtml(url, atEnd)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'تعذر رفع الصورة')
+    }
   }
 
   const onSubmit = (e: FormEvent, status?: BlogStatus) => {
@@ -600,10 +605,13 @@ export function AdminBlogEditPage() {
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (!file) return
-                  set(
-                    'companyLogo',
-                    await uploadCmsImage(file, `articles/${form.id || 'draft'}/logo`),
-                  )
+                  try {
+                    setError('')
+                    const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/logo`)
+                    set('companyLogo', url)
+                  } catch (err) {
+                    setError(err instanceof Error ? err.message : 'تعذر رفع شعار الشركة')
+                  }
                 }}
               />
             </div>
@@ -668,10 +676,13 @@ export function AdminBlogEditPage() {
             onChange={async (e) => {
               const file = e.target.files?.[0]
               if (!file) return
-              set(
-                'image',
-                await uploadCmsImage(file, `articles/${form.id || 'draft'}/cover`),
-              )
+              try {
+                setError('')
+                const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/cover`)
+                set('image', url)
+              } catch (err) {
+                setError(err instanceof Error ? err.message : 'تعذر رفع صورة الغلاف')
+              }
             }}
           />
           <div className="mt-4">

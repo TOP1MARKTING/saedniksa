@@ -14,6 +14,7 @@ import {
 import { useAdminAuth } from '@/context/AdminAuthContext'
 import { BrandLogo } from '@/components/BrandLogo'
 import { PublishStatusBanner } from '@/components/admin/PublishStatusBanner'
+import { useCms } from '@/context/CmsContext'
 import { cn } from '@/lib/cn'
 
 const links = [
@@ -26,6 +27,7 @@ const links = [
 
 export function AdminLayout() {
   const { logout, userEmail } = useAdminAuth()
+  const { cmsError, refreshFromFirebase } = useCms()
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -155,6 +157,21 @@ export function AdminLayout() {
         <main className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <PublishStatusBanner />
+            {cmsError ? (
+              <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-extrabold">تعذر قراءة بيانات لوحة التحكم من Firestore</p>
+                  <p className="mt-1 text-xs" dir="ltr">{cmsError}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void refreshFromFirebase()}
+                  className="shrink-0 rounded-xl border border-red-300 bg-white px-3 py-2 text-xs font-extrabold text-red-700 hover:bg-red-100"
+                >
+                  إعادة المحاولة
+                </button>
+              </div>
+            ) : null}
             <Outlet />
           </div>
         </main>
