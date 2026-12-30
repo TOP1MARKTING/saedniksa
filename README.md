@@ -20,4 +20,5 @@ npm run build
 ## Notes
 
 - Arabic-first knowledge site for trades and services in Saudi Arabia.
-- Public site is content-only in the current phase.
+- Services, media, and page content are kept in the source files under `src/data`; edit those files and rebuild to publish changes.
+- The admin dashboard is for blog articles only.

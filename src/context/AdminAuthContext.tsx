@@ -62,27 +62,6 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     let cancelled = false
     let unsub: (() => void) | undefined
-    let authStateCallbackReceived = false
-
-    const authReadyTimeout = window.setTimeout(() => {
-      if (cancelled || authStateCallbackReceived) return
-      void (async () => {
-        try {
-          const { getFirebaseAuth } = await import('@/lib/firebase')
-          const next = getFirebaseAuth().currentUser
-          if (!cancelled) {
-            setUser(next && isEmailAllowedAdmin(next.email) ? { email: next.email } : null)
-            setAuthReady(true)
-          }
-        } catch (err) {
-          console.error('[ADMIN AUTH] Failed to initialize Firebase Auth', err)
-          if (!cancelled) {
-            setUser(null)
-            setAuthReady(true)
-          }
-        }
-      })()
-    }, 3000)
 
     void (async () => {
       const [{ getFirebaseAuth }, { onAuthStateChanged, signOut }] = await Promise.all([
@@ -93,8 +72,6 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       const auth = getFirebaseAuth()
       unsub = onAuthStateChanged(auth, async (next) => {
         if (cancelled) return
-        authStateCallbackReceived = true
-        window.clearTimeout(authReadyTimeout)
         if (next && !isEmailAllowedAdmin(next.email)) {
           try {
             await signOut(auth)
@@ -112,7 +89,6 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true
-      window.clearTimeout(authReadyTimeout)
       unsub?.()
     }
   }, [onAdmin])

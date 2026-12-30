@@ -1,13 +1,22 @@
-/** Client fallback for removed /sa/:region/:city/:service URLs. Edge middleware issues HTTP 410. */
+import { Navigate, useParams } from 'react-router-dom'
+import { getCity } from '@/data/cities'
+import { useCms } from '@/context/CmsContext'
+import { isSaIndexable } from '@/data/saUniqueContent'
+import { saCanonicalPath } from '@/lib/saLinks'
+import { NotFoundPage } from './NotFoundPage'
+
+/** Client fallback for legacy /sa/:region/:city/:service. Edge middleware issues the HTTP 301. */
 export function SaLegacyRedirect() {
-  return (
-    <main className="container-page py-20 text-center" role="main">
-      <p className="text-sm font-extrabold text-accent">410 — الرابط غير متاح</p>
-      <h1 className="heading-display mt-3">تمت إزالة هذه الصفحة نهائيًا</h1>
-      <p className="mt-4 text-sm text-muted">هذا المسار القديم ليس له نسخة مضمونة ولا يطابق صفحة مهنية سارية.</p>
-      <a href="/services" className="mt-6 inline-flex rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-white">
-        تصفح أدلة المهن
-      </a>
-    </main>
-  )
+  const { citySlug, serviceSlug } = useParams()
+  const { getServiceBySlug } = useCms()
+  const city = getCity(citySlug || '')
+  const service = getServiceBySlug(serviceSlug || '')
+
+  if (city && service && isSaIndexable(city.regionSlug, city.slug, service.slug)) {
+    return <Navigate to={saCanonicalPath(city.slug, service.slug)} replace />
+  }
+  if (city && service) {
+    return <Navigate to={`/services/${service.slug}`} replace />
+  }
+  return <NotFoundPage />
 }

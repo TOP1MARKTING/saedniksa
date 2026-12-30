@@ -35,7 +35,6 @@ export function AdminBlogEditPage() {
   const {
     articles,
     services,
-    cmsReady,
     upsertArticle,
     createBlankArticle,
     getArticleBySlug,
@@ -51,9 +50,6 @@ export function AdminBlogEditPage() {
   )
 
   const [form, setForm] = useState<CmsArticle>(() => existing || createBlankArticle())
-  const [articleLoading, setArticleLoading] = useState(!isNew && !existing)
-  const [articleMissing, setArticleMissing] = useState(false)
-  const hydratedArticleIdRef = useRef('')
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
   const [linkText, setLinkText] = useState('')
@@ -64,77 +60,13 @@ export function AdminBlogEditPage() {
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [galleryMode, setGalleryMode] = useState<'inline' | 'cover'>('inline')
   const [pendingGallerySrc, setPendingGallerySrc] = useState('')
-  const [uploadingImage, setUploadingImage] = useState(false)
 
   useEffect(() => {
     if (!form.id || isNew) return
     void listRevisions('articles', form.id).then(setRevisions).catch(() => setRevisions([]))
   }, [form.id, isNew, saved, saveState])
 
-  useEffect(() => {
-    if (isNew) {
-      setArticleLoading(false)
-      return
-    }
-    if (existing) {
-      if (hydratedArticleIdRef.current !== existing.id) {
-        hydratedArticleIdRef.current = existing.id
-        setForm(existing)
-      }
-      setArticleLoading(false)
-      setArticleMissing(false)
-    }
-  }, [isNew, existing])
-
-  useEffect(() => {
-    if (isNew || existing || !cmsReady) return
-    let cancelled = false
-    setArticleLoading(true)
-    setArticleMissing(false)
-    void (async () => {
-      try {
-        const [{ getDb }, { doc, getDoc }, { normalizeArticle }] = await Promise.all([
-          import('@/lib/firebase'),
-          import('firebase/firestore'),
-          import('@/lib/cms'),
-        ])
-        const snap = await getDoc(doc(getDb(), 'articles', articleId || ''))
-        if (cancelled) return
-        if (!snap.exists()) {
-          setArticleMissing(true)
-          setArticleLoading(false)
-          return
-        }
-        const data = snap.data() as CmsArticle
-        const article = normalizeArticle({ ...data, id: data.id || snap.id })
-        hydratedArticleIdRef.current = article.id
-        setForm(article)
-        setArticleLoading(false)
-      } catch (err) {
-        console.error('[CMS] Direct article read failed', {
-          collection: 'articles',
-          id: articleId,
-          error: err,
-        })
-        if (!cancelled) {
-          setArticleMissing(true)
-          setArticleLoading(false)
-        }
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [articleId, cmsReady, existing, isNew])
-
-  if (!isNew && articleMissing) return <Navigate to="/admin/blog" replace />
-  if (!isNew && articleLoading) {
-    return (
-      <div className="rounded-2xl border border-line bg-surface px-5 py-10 text-center text-sm font-bold text-muted">
-        جاري تحميل المقال…
-      </div>
-    )
-  }
+  if (!isNew && !existing) return <Navigate to="/admin/blog" replace />
 
   const set = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K]) => {
     setSaved(false)
@@ -196,12 +128,8 @@ export function AdminBlogEditPage() {
       ? `<figcaption class="mt-2 text-sm text-muted">${imgCaption}</figcaption>`
       : ''
     const html = `<figure class="my-6"><img src="${url}" alt="${alt}" class="w-full rounded-xl" />${caption}</figure>`
-    if (atEnd) {
-      setForm((prev) => ({ ...prev, contentHtmlAr: `${prev.contentHtmlAr}\n${html}` }))
-      setSaved(false)
-    } else {
-      insertAtCursor(html)
-    }
+    if (atEnd) set('contentHtmlAr', `${form.contentHtmlAr}\n${html}`)
+    else insertAtCursor(html)
     setImgAlt('')
     setImgCaption('')
     setPendingGallerySrc('')
@@ -213,16 +141,8 @@ export function AdminBlogEditPage() {
       return
     }
     if (!file) return
-    try {
-      setUploadingImage(true)
-      setError('')
-      const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
-      insertImageHtml(url, atEnd)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'تعذر رفع الصورة')
-    } finally {
-      setUploadingImage(false)
-    }
+    const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
+    insertImageHtml(url, atEnd)
   }
 
   const onSubmit = (e: FormEvent, status?: BlogStatus) => {
@@ -551,28 +471,26 @@ export function AdminBlogEditPage() {
                 variant="outline"
                 size="sm"
                 className="rounded-xl"
-                disabled={uploadingImage}
                 onClick={async () => {
                   const input = document.getElementById('inline-image') as HTMLInputElement | null
                   const file = input?.files?.[0] || null
                   await insertImage(file, false)
                 }}
               >
-                {uploadingImage ? 'جارٍ رفع الصورة…' : 'إدراج عند المؤشر'}
+                إدراج عند المؤشر
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 className="rounded-xl"
-                disabled={uploadingImage}
                 onClick={async () => {
                   const input = document.getElementById('inline-image') as HTMLInputElement | null
                   const file = input?.files?.[0] || null
                   await insertImage(file, true)
                 }}
               >
-                {uploadingImage ? 'جارٍ رفع الصورة…' : 'إدراج في نهاية المقال'}
+                إدراج في نهاية المقال
               </Button>
             </div>
           </div>
@@ -682,13 +600,10 @@ export function AdminBlogEditPage() {
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (!file) return
-                  try {
-                    setError('')
-                    const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/logo`)
-                    set('companyLogo', url)
-                  } catch (err) {
-                    setError(err instanceof Error ? err.message : 'تعذر رفع شعار الشركة')
-                  }
+                  set(
+                    'companyLogo',
+                    await uploadCmsImage(file, `articles/${form.id || 'draft'}/logo`),
+                  )
                 }}
               />
             </div>
@@ -753,13 +668,10 @@ export function AdminBlogEditPage() {
             onChange={async (e) => {
               const file = e.target.files?.[0]
               if (!file) return
-              try {
-                setError('')
-                const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/cover`)
-                set('image', url)
-              } catch (err) {
-                setError(err instanceof Error ? err.message : 'تعذر رفع صورة الغلاف')
-              }
+              set(
+                'image',
+                await uploadCmsImage(file, `articles/${form.id || 'draft'}/cover`),
+              )
             }}
           />
           <div className="mt-4">

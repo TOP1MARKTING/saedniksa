@@ -11,7 +11,6 @@ import {
 import { useLocation } from 'react-router-dom'
 import {
   emptyArticle,
-  emptyService,
   ensurePublicServices,
   getSeedCmsServices,
   loadFullSeedCmsServices,
@@ -19,9 +18,7 @@ import {
   loadBuildArticlesSnapshot,
   loadCmsArticles,
   dedupeBySlug,
-  normalizeService,
   saveCmsArticles,
-  saveCmsServices,
   type CmsArticle,
   type CmsService,
 } from '@/lib/cms'
@@ -41,14 +38,11 @@ type CmsContextValue = {
   saveError: string
   isAdminSession: boolean
   refreshFromFirebase: () => Promise<void>
-  upsertService: (service: CmsService) => Promise<void>
-  deleteService: (id: string) => Promise<void>
   getServiceBySlug: (slug: string) => CmsService | undefined
   upsertArticle: (article: CmsArticle) => Promise<void>
   deleteArticle: (id: string) => Promise<void>
   getArticleBySlug: (slug: string) => CmsArticle | undefined
   getArticleById: (id: string) => CmsArticle | undefined
-  createBlankService: () => CmsService
   createBlankArticle: () => CmsArticle
   publishedArticles: () => CmsArticle[]
   publishedServices: () => CmsService[]
@@ -57,23 +51,6 @@ type CmsContextValue = {
 const CmsContext = createContext<CmsContextValue | null>(null)
 
 type QueryDoc = { id: string; data: () => Record<string, unknown> }
-
-function mapServices(docs: QueryDoc[]): CmsService[] {
-  return docs.map((d) => {
-    const data = d.data() as unknown as CmsService
-    return normalizeService({
-      ...data,
-      id: data.id || d.id,
-      // Only explicit draft stays draft — missing/legacy status must remain public.
-      status: data.status === 'draft' ? 'draft' : 'published',
-    })
-  })
-}
-
-/** Public catalog is the published admin snapshot, not the repo seed copy. */
-function mergePublicServices(cloud: CmsService[]): CmsService[] {
-  return ensurePublicServices(cloud.length ? cloud : getSeedCmsServices())
-}
 
 function mapArticles(docs: QueryDoc[]): CmsArticle[] {
   return docs.map((d) => {
@@ -105,19 +82,10 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const [saveError, setSaveError] = useState('')
   const [isAdminSession, setIsAdminSession] = useState(false)
   const unsubs = useRef<Array<() => void>>([])
-  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const clearListeners = () => {
-    clearRetry()
     for (const u of unsubs.current) u()
     unsubs.current = []
-  }
-
-  const clearRetry = () => {
-    if (retryTimer.current) {
-      clearTimeout(retryTimer.current)
-      retryTimer.current = null
-    }
   }
 
   const attachListeners = useCallback(async (admin: boolean) => {
@@ -128,11 +96,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    const [
-      { getDb },
-      { collection, onSnapshot, query, where },
-      { COL },
-    ] = await Promise.all([
+    const [{ getDb }, { collection, onSnapshot, query, where }, { COL }] = await Promise.all([
       import('@/lib/firebase'),
       import('firebase/firestore'),
       import('@/lib/firestoreData'),
@@ -143,112 +107,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     // Do not flip ready→false here: that froze the UI on "جارٍ التحميل" until Firestore answered.
     const db = getDb()
 
-    const servicesRef = admin
-      ? collection(db, COL.services)
-      : query(collection(db, COL.services), where('status', '==', 'published'))
-
     const articlesRef = admin
       ? collection(db, COL.articles)
       : query(collection(db, COL.articles), where('status', '==', 'published'))
-
-    const { getDocs } = await import('firebase/firestore')
-    const readOnce = async (ref: typeof servicesRef, kind: 'services' | 'articles') => {
-      let lastError: unknown
-      for (let attempt = 0; attempt < 3; attempt += 1) {
-        try {
-          const snap = await Promise.race([
-            getDocs(ref),
-            new Promise<never>((_, reject) =>
-              setTimeout(() => reject(new Error(`انتهت مهلة قراءة ${kind}`)), 12000),
-            ),
-          ])
-          return snap
-        } catch (err) {
-          lastError = err
-          if (attempt < 2) {
-            await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)))
-          }
-        }
-      }
-      throw lastError instanceof Error ? lastError : new Error(`تعذر قراءة ${kind}`)
-    }
-
-    if (admin) {
-      void readOnce(servicesRef, 'services')
-        .then((snap) => {
-          const list = mapServices(toQueryDocs(snap.docs))
-          if (list.length) {
-            setServices(list)
-            saveCmsServices(list)
-            setCmsSource('firebase')
-          }
-          setServicesReady(true)
-          setCmsError('')
-        })
-        .catch((err) => {
-          console.error(err)
-          setCmsError(err instanceof Error ? err.message : 'تعذر قراءة المهن من Firestore')
-          setServicesReady(true)
-        })
-
-      void readOnce(articlesRef, 'articles')
-        .then((snap) => {
-          console.info('[CMS] Firestore articles read', {
-            collection: 'articles',
-            count: snap.docs.length,
-          })
-          const list = mapArticles(toQueryDocs(snap.docs))
-          setArticles(list)
-          if (list.length) saveCmsArticles(list)
-          setArticlesReady(true)
-          setCmsError('')
-        })
-        .catch((err) => {
-          console.error('[CMS] Firestore articles read failed', {
-            collection: 'articles',
-            error: err,
-          })
-          setCmsError(err instanceof Error ? err.message : 'تعذر قراءة المقالات من Firestore')
-          setArticlesReady(true)
-        })
-    }
-
-    unsubs.current.push(
-      onSnapshot(
-        servicesRef,
-        (snap) => {
-          const list = mapServices(toQueryDocs(snap.docs))
-          if (!admin) {
-            const next = mergePublicServices(list)
-            setServices(next)
-            saveCmsServices(next)
-            setCmsSource(list.length ? 'hybrid' : 'local')
-          } else if (list.length === 0) {
-            // Do not wipe the editor catalog on an empty/late snapshot — keep seed/full bodies.
-            setCmsSource('firebase')
-          } else {
-            setServices(list)
-            saveCmsServices(list)
-            setCmsSource('firebase')
-          }
-          setCmsError('')
-          setServicesReady(true)
-          clearRetry()
-        },
-        (err) => {
-          console.error(err)
-          setCmsError(err.message)
-          setServices(getSeedCmsServices())
-          setCmsSource('local')
-          setServicesReady(true)
-          clearRetry()
-          retryTimer.current = setTimeout(() => {
-            retryTimer.current = null
-            void attachListeners(admin)
-          }, 5000)
-        },
-      ),
-    )
 
     unsubs.current.push(
       onSnapshot(
@@ -265,22 +126,13 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           }
           setCmsError('')
           setArticlesReady(true)
-          clearRetry()
         },
         (err) => {
-          console.error('[CMS] Firestore articles snapshot failed', {
-            collection: 'articles',
-            error: err,
-          })
+          console.error(err)
           setCmsError(err.message)
-          if (!admin) setArticles(publicOnlyArticles(loadCmsArticles()))
+          setArticles(publicOnlyArticles(loadCmsArticles()))
           setCmsSource('local')
           setArticlesReady(true)
-          clearRetry()
-          retryTimer.current = setTimeout(() => {
-            retryTimer.current = null
-            void attachListeners(admin)
-          }, 5000)
         },
       ),
     )
@@ -351,20 +203,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       try {
         const full = await loadFullSeedCmsServices()
         if (cancelled || !full.length) return
-        setServices((prev) => {
-          // Prefer cloud rows already in state; fill empty long-copy from build snapshot.
-          const byId = new Map(full.map((s) => [s.id, s]))
-          if (!prev.length) return full
-          return prev.map((s) => {
-            const snap = byId.get(s.id)
-            if (!snap) return s
-            const lacksCopy =
-              !String(s.bodyAr || '').trim() &&
-              !(s.benefitsAr || []).length &&
-              !(s.stepsAr || []).length
-            return lacksCopy ? normalizeService({ ...s, ...snap, id: s.id }) : s
-          })
-        })
+        setServices(ensurePublicServices(full))
       } catch (err) {
         console.warn(err)
       }
@@ -404,65 +243,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     const email = getFirebaseAuth().currentUser?.email
     return Boolean(getFirebaseAuth().currentUser && isEmailAllowedAdmin(email))
   }
-
-  const upsertService = useCallback(async (service: CmsService) => {
-    const item = {
-      ...service,
-      status: service.status === 'draft' ? ('draft' as const) : ('published' as const),
-      updatedAt: new Date().toISOString(),
-    }
-    setServices((prev) => {
-      const next = [...prev]
-      const idx = next.findIndex((s) => s.id === item.id)
-      if (idx >= 0) next[idx] = item
-      else next.unshift(item)
-      saveCmsServices(next)
-      return next
-    })
-    if (!(await requireAdminCloud())) {
-      setSaveState('error')
-      setSaveError('يلزم دخول الأدمن لحفظ التعديل في السحابة')
-      return
-    }
-    setSaveState('saving')
-    setSaveError('')
-    try {
-      const { saveServiceToFirestore } = await import('@/lib/firestoreData')
-      await saveServiceToFirestore(item)
-      setSaveState('saved')
-      setCmsError('')
-      const { noteAdminContentChange } = await import('@/lib/publishBuild')
-      void noteAdminContentChange()
-    } catch (err) {
-      console.error(err)
-      const msg =
-        err instanceof Error ? `تعذر الحفظ في السحابة: ${err.message}` : 'تعذر الحفظ في السحابة'
-      setSaveState('error')
-      setSaveError(msg)
-      setCmsError(msg)
-    }
-  }, [])
-
-  const deleteService = useCallback(async (id: string) => {
-    setServices((prev) => {
-      const next = prev.filter((s) => s.id !== id)
-      saveCmsServices(next)
-      return next
-    })
-    if (!(await requireAdminCloud())) return
-    try {
-      const { deleteServiceFromFirestore } = await import('@/lib/firestoreData')
-      await deleteServiceFromFirestore(id)
-      setCmsError('')
-      const { noteAdminContentChange } = await import('@/lib/publishBuild')
-      void noteAdminContentChange()
-    } catch (err) {
-      console.error(err)
-      setCmsError(
-        err instanceof Error ? `تعذر الحذف من السحابة: ${err.message}` : 'تعذر الحذف من السحابة',
-      )
-    }
-  }, [])
 
   const upsertArticle = useCallback(async (article: CmsArticle) => {
     const item = { ...article, updatedAt: new Date().toISOString() }
@@ -538,8 +318,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveError,
       isAdminSession,
       refreshFromFirebase,
-      upsertService,
-      deleteService,
       getServiceBySlug: (slug) => {
         const matches = services.filter((s) => s.slug === slug)
         const published = matches.find((s) => s.status !== 'draft')
@@ -550,7 +328,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       deleteArticle,
       getArticleBySlug: (slug) => articles.find((a) => a.slug === slug),
       getArticleById: (id) => articles.find((a) => a.id === id),
-      createBlankService: () => emptyService(),
       createBlankArticle: () => emptyArticle(),
       publishedArticles: () =>
         publicOnlyArticles(articles).sort((a, b) => {
@@ -569,8 +346,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveError,
       isAdminSession,
       refreshFromFirebase,
-      upsertService,
-      deleteService,
       upsertArticle,
       deleteArticle,
     ],

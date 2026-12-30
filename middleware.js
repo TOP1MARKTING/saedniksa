@@ -2,7 +2,7 @@
  * Edge middleware:
  * - /index.html → 301 /
  * - Trailing slash → 308
- * - Legacy /sa/{region}/{city}/{service} → 410 Gone
+ * - Legacy /sa/{region}/{city}/{service} → 301 /sa/{city}/{service} (or /services/:slug)
  * - Invalid /sa/* → 404; valid but non-indexable /sa → 301 /services/:slug
  * - Indexable /sa/{city}/{service} → prerendered static HTML (Firestore body at build)
  * - Filter query URLs → X-Robots-Tag noindex
@@ -63,34 +63,6 @@ function notFound() {
   )
 }
 
-function gone() {
-  return new Response(
-    `<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>410 | ساعدني</title>
-</head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem;line-height:1.7">
-  <p>410</p>
-  <h1>تمت إزالة هذه الصفحة نهائيًا</h1>
-  <p>هذا المسار القديم غير متاح ولا ينبغي فهرسته.</p>
-  <p><a href="/services">أدلة المهن</a> · <a href="/blog">المدونة</a></p>
-</body>
-</html>`,
-    {
-      status: 410,
-      headers: {
-        'content-type': 'text/html; charset=utf-8',
-        'x-robots-tag': 'noindex, nofollow',
-        'cache-control': 'public, max-age=3600, must-revalidate',
-      },
-    },
-  )
-}
-
 function isStaticAsset(pathname) {
   return /\.[a-zA-Z0-9]{1,8}$/.test(pathname)
 }
@@ -140,7 +112,7 @@ function serveSaSsr(url, city, service) {
   )
 }
 
-/** /sa matrix: canonical 2-seg pages SSR; removed 3-seg paths return 410 */
+/** /sa matrix: canonical 2-seg pages SSR; legacy 3-seg 301; known city×service → service guide */
 function handleSaPath(pathname, url) {
   const path = decodePath(pathname)
   if (path !== '/sa' && !path.startsWith('/sa/')) return null
@@ -154,7 +126,18 @@ function handleSaPath(pathname, url) {
 
   const legacy = path.match(/^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
   if (legacy) {
-    return gone()
+    const city = legacy[2]
+    const service = legacy[3]
+    if (knownCity(city) && SA_INDEXABLE.has(`${city}/${service}`)) {
+      return redirect301(url, `/sa/${city}/${service}`)
+    }
+    if (knownCity(city) && knownService(service)) {
+      return redirect301(url, `/services/${service}`)
+    }
+    if (knownCity(city) && historicalService(service)) {
+      return redirect301(url, '/services')
+    }
+    return notFound()
   }
 
   const clean = path.match(/^\/sa\/([^/]+)\/([^/]+)\/?$/)

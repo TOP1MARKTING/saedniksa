@@ -2,9 +2,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   Briefcase,
-  FileStack,
   FileText,
-  Images,
   Mail,
   Newspaper,
   Phone,
@@ -16,32 +14,11 @@ import { AdminPageHeader, AdminStatCard } from '@/components/admin/AdminUI'
 
 const shortcuts = [
   {
-    to: '/admin/services',
-    icon: Briefcase,
-    title: 'المهن',
-    desc: 'إضافة وتعديل ومسح المهن',
-    tone: 'bg-brand/10 text-brand',
-  },
-  {
     to: '/admin/blog',
     icon: Newspaper,
     title: 'المدونة',
     desc: 'مقال جديد ومحرر كامل',
     tone: 'bg-accent/15 text-accent',
-  },
-  {
-    to: '/admin/pages',
-    icon: FileStack,
-    title: 'الصفحات',
-    desc: 'الرئيسية، عن ساعدني، التواصل، المدن، وصفحات المدينة والمهنة',
-    tone: 'bg-brand/10 text-brand',
-  },
-  {
-    to: '/admin/media',
-    icon: Images,
-    title: 'معرض الصور',
-    desc: 'كل صور الموقع للنسخ وإعادة الاستخدام',
-    tone: 'bg-ink/8 text-ink',
   },
 ] as const
 
@@ -56,10 +33,10 @@ export function AdminDashboardPage() {
     <div className="space-y-8">
       <AdminPageHeader
         title="لوحة التحكم"
-        description="نظرة سريعة على المحتوى واختصارات للعمل اليومي."
+        description="إدارة المدونة من هنا. المهن والصور والصفحات محفوظة ضمن ملفات المشروع."
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <AdminStatCard label="المهن" value={services.length} icon={Briefcase} tone="brand" hint={`${popular} مختارة`} />
         <AdminStatCard label="مقالات منشورة" value={published} icon={Newspaper} tone="accent" />
         <AdminStatCard label="مسودات" value={drafts} icon={FileText} tone="sand" />
@@ -77,7 +54,7 @@ export function AdminDashboardPage() {
           <Sparkles className="size-4 text-accent" />
           <h2 className="text-sm font-extrabold text-ink">اختصارات سريعة</h2>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2">
           {shortcuts.map((item) => {
             const Icon = item.icon
             return (

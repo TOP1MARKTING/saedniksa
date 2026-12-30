@@ -15,7 +15,7 @@ dist-ssr
 .env.local
 .env.*.local
 scripts/.seed-payload.json
-src/data/generated/
+src/data/generated/articles*.json
 api/articles-snapshot.json
 public/articles-snapshot.json
 api/_spa-shell.html
@@ -35,6 +35,3 @@ firebase-debug.log
 *.sw?
 
 .vercel
-
-.vercel
-.env*

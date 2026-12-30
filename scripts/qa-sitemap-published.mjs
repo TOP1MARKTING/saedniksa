@@ -22,12 +22,9 @@ const services = loadGeneratedServices(root)
 const blogPaths = new Set(locs.filter((path) => path.startsWith('/blog/') && path !== '/blog'))
 const servicePaths = new Set(locs.filter((path) => path.startsWith('/services/') && path !== '/services'))
 
-const articlePaths = new Set(
-  articles
-    .map((article) => `/blog/${String(article.slug || '').normalize('NFC')}`)
-    .filter((path) => path !== '/blog/'),
-)
-const missingArticles = [...articlePaths].filter((path) => !blogPaths.has(path))
+const missingArticles = articles
+  .map((article) => `/blog/${String(article.slug || '').normalize('NFC')}`)
+  .filter((path) => path !== '/blog/' && !blogPaths.has(path))
 const missingServices = services
   .map((service) => `/services/${service.slug}`)
   .filter((path) => !servicePaths.has(path))
@@ -35,7 +32,6 @@ const missingServices = services
 const report = {
   sitemapUrls: locs.length,
   publishedArticles: articles.length,
-  uniqueArticlePaths: articlePaths.size,
   sitemapArticles: blogPaths.size,
   publishedServices: services.length,
   sitemapServices: servicePaths.size,
@@ -44,7 +40,7 @@ const report = {
 }
 
 if (
-  blogPaths.size !== articlePaths.size ||
+  blogPaths.size !== articles.length ||
   servicePaths.size !== services.length ||
   missingArticles.length ||
   missingServices.length

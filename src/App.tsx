@@ -58,33 +58,12 @@ const AdminDashboardPage = lazy(() =>
     default: m.AdminDashboardPage,
   })),
 )
-const AdminServicesPage = lazy(() =>
-  import('@/pages/admin/AdminServicesPage').then((m) => ({
-    default: m.AdminServicesPage,
-  })),
-)
-const AdminServiceEditPage = lazy(() =>
-  import('@/pages/admin/AdminServiceEditPage').then((m) => ({
-    default: m.AdminServiceEditPage,
-  })),
-)
 const AdminBlogPage = lazy(() =>
   import('@/pages/admin/AdminBlogPage').then((m) => ({ default: m.AdminBlogPage })),
 )
 const AdminBlogEditPage = lazy(() =>
   import('@/pages/admin/AdminBlogEditPage').then((m) => ({
     default: m.AdminBlogEditPage,
-  })),
-)
-const AdminMediaPage = lazy(() =>
-  import('@/pages/admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })),
-)
-const AdminPagesPage = lazy(() =>
-  import('@/pages/admin/AdminPagesPage').then((m) => ({ default: m.AdminPagesPage })),
-)
-const AdminPageEditPage = lazy(() =>
-  import('@/pages/admin/AdminPageEditPage').then((m) => ({
-    default: m.AdminPageEditPage,
   })),
 )
 const AdminPreviewPage = lazy(() =>
@@ -121,22 +100,14 @@ export default function App() {
                     }
                   >
                     <Route index element={<AdminDashboardPage />} />
-                    <Route path="services" element={<AdminServicesPage />} />
                     <Route path="settings" element={<Navigate to="/admin" replace />} />
-                    <Route path="services/:serviceId" element={<AdminServiceEditPage />} />
                     <Route path="blog" element={<AdminBlogPage />} />
                     <Route path="blog/:articleId" element={<AdminBlogEditPage />} />
-                    <Route path="media" element={<AdminMediaPage />} />
-                    <Route path="pages" element={<AdminPagesPage />} />
-                    <Route path="pages/:pageId" element={<AdminPageEditPage />} />
-                    <Route
-                      path="preview/service/:id"
-                      element={<AdminPreviewPage kind="service" />}
-                    />
                     <Route
                       path="preview/article/:id"
-                      element={<AdminPreviewPage kind="article" />}
+                      element={<AdminPreviewPage />}
                     />
+                    <Route path="*" element={<Navigate to="/admin" replace />} />
                   </Route>
 
                   <Route element={<Layout />}>

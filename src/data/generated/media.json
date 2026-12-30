@@ -1,0 +1,987 @@
+{
+  "syncedAt": "2026-12-30T12:17:27.194Z",
+  "source": "code",
+  "count": 98,
+  "media": [
+    {
+      "id": "abha",
+      "src": "/images/cities/abha.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "أبها",
+      "labelEn": "Abha",
+      "hidden": false
+    },
+    {
+      "id": "air-conditioning",
+      "src": "/images/services/air-conditioning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "التكييف",
+      "labelEn": "Air Conditioning",
+      "hidden": false
+    },
+    {
+      "id": "apartment-finishing",
+      "src": "/images/services/apartment-finishing.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تشطيب الشقق",
+      "labelEn": "Apartment Finishing",
+      "hidden": false
+    },
+    {
+      "id": "appliance-repair",
+      "src": "/images/services/appliance-repair.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "صيانة الأجهزة",
+      "labelEn": "Appliance Repair",
+      "hidden": false
+    },
+    {
+      "id": "buraydah",
+      "src": "/images/cities/buraydah.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "بريدة",
+      "labelEn": "Buraydah",
+      "hidden": false
+    },
+    {
+      "id": "commercial-maintenance",
+      "src": "/images/services/commercial-maintenance.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "صيانة تجارية",
+      "labelEn": "Commercial Maintenance",
+      "hidden": false
+    },
+    {
+      "id": "dammam",
+      "src": "/images/cities/dammam.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "الدمام",
+      "labelEn": "Dammam",
+      "hidden": false
+    },
+    {
+      "id": "electrical",
+      "src": "/images/services/electrical.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "الكهرباء",
+      "labelEn": "Electrical",
+      "hidden": false
+    },
+    {
+      "id": "facility-management",
+      "src": "/images/services/facility-management.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "إدارة المرافق",
+      "labelEn": "Facility Management",
+      "hidden": false
+    },
+    {
+      "id": "furniture-assembly",
+      "src": "/images/services/furniture-assembly.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تركيب الأثاث",
+      "labelEn": "Furniture Assembly",
+      "hidden": false
+    },
+    {
+      "id": "furniture-moving",
+      "src": "/images/services/furniture-moving.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "نقل العفش",
+      "labelEn": "Furniture Moving",
+      "hidden": false
+    },
+    {
+      "id": "general-contracting-01-planning",
+      "src": "/images/services/general-contracting-01-planning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "مقاولات — تخطيط ومخططات",
+      "labelEn": "Contracting — Planning",
+      "hidden": false
+    },
+    {
+      "id": "general-contracting-02-coordination",
+      "src": "/images/services/general-contracting-02-coordination.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "مقاولات — متابعة وتنسيق",
+      "labelEn": "Contracting — Coordination",
+      "hidden": false
+    },
+    {
+      "id": "general-contracting-03-handover",
+      "src": "/images/services/general-contracting-03-handover.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "مقاولات — تجهيز قبل التسليم",
+      "labelEn": "Contracting — Handover",
+      "hidden": false
+    },
+    {
+      "id": "gypsum-board",
+      "src": "/images/services/gypsum-board.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "الجبس بورد",
+      "labelEn": "Gypsum Board",
+      "hidden": false
+    },
+    {
+      "id": "hero-01-plumbing",
+      "src": "/images/hero/hero-01-plumbing.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو سباكة",
+      "labelEn": "Hero Plumbing",
+      "hidden": false
+    },
+    {
+      "id": "hero-01-plumbing-desktop",
+      "src": "/images/hero/hero-01-plumbing-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 01 plumbing (ديسكتوب)",
+      "labelEn": "Hero 01 Plumbing Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-02-finishing",
+      "src": "/images/hero/hero-02-finishing.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 02 finishing",
+      "labelEn": "Hero 02 Finishing",
+      "hidden": false
+    },
+    {
+      "id": "hero-02-finishing-desktop",
+      "src": "/images/hero/hero-02-finishing-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 02 finishing (ديسكتوب)",
+      "labelEn": "Hero 02 Finishing Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-02-painting",
+      "src": "/images/hero/hero-02-painting.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو دهانات",
+      "labelEn": "Hero Painting",
+      "hidden": false
+    },
+    {
+      "id": "hero-03-tiling",
+      "src": "/images/hero/hero-03-tiling.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو بلاط",
+      "labelEn": "Hero Tiling",
+      "hidden": false
+    },
+    {
+      "id": "hero-03-tiling-desktop",
+      "src": "/images/hero/hero-03-tiling-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 03 tiling (ديسكتوب)",
+      "labelEn": "Hero 03 Tiling Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-04-waterproofing",
+      "src": "/images/hero/hero-04-waterproofing.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو عزل",
+      "labelEn": "Hero Waterproofing",
+      "hidden": false
+    },
+    {
+      "id": "hero-04-waterproofing-desktop",
+      "src": "/images/hero/hero-04-waterproofing-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 04 waterproofing (ديسكتوب)",
+      "labelEn": "Hero 04 Waterproofing Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-05-electrical",
+      "src": "/images/hero/hero-05-electrical.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 05 electrical",
+      "labelEn": "Hero 05 Electrical",
+      "hidden": false
+    },
+    {
+      "id": "hero-05-electrical-desktop",
+      "src": "/images/hero/hero-05-electrical-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 05 electrical (ديسكتوب)",
+      "labelEn": "Hero 05 Electrical Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-05-gypsum",
+      "src": "/images/hero/hero-05-gypsum.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو جبس",
+      "labelEn": "Hero Gypsum",
+      "hidden": false
+    },
+    {
+      "id": "hero-06-ac",
+      "src": "/images/hero/hero-06-ac.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 06 ac",
+      "labelEn": "Hero 06 Ac",
+      "hidden": false
+    },
+    {
+      "id": "hero-06-ac-desktop",
+      "src": "/images/hero/hero-06-ac-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 06 ac (ديسكتوب)",
+      "labelEn": "Hero 06 Ac Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-06-marble",
+      "src": "/images/hero/hero-06-marble.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو رخام",
+      "labelEn": "Hero Marble",
+      "hidden": false
+    },
+    {
+      "id": "hero-07-painting",
+      "src": "/images/hero/hero-07-painting.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 07 painting",
+      "labelEn": "Hero 07 Painting",
+      "hidden": false
+    },
+    {
+      "id": "hero-07-painting-desktop",
+      "src": "/images/hero/hero-07-painting-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 07 painting (ديسكتوب)",
+      "labelEn": "Hero 07 Painting Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-07-renovation",
+      "src": "/images/hero/hero-07-renovation.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو ترميم",
+      "labelEn": "Hero Renovation",
+      "hidden": false
+    },
+    {
+      "id": "hero-08-finishing",
+      "src": "/images/hero/hero-08-finishing.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تشطيب",
+      "labelEn": "Hero Finishing",
+      "hidden": false
+    },
+    {
+      "id": "hero-08-moving",
+      "src": "/images/hero/hero-08-moving.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 08 moving",
+      "labelEn": "Hero 08 Moving",
+      "hidden": false
+    },
+    {
+      "id": "hero-08-moving-desktop",
+      "src": "/images/hero/hero-08-moving-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 08 moving (ديسكتوب)",
+      "labelEn": "Hero 08 Moving Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-09-cleaning",
+      "src": "/images/hero/hero-09-cleaning.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو نظافة",
+      "labelEn": "Hero Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "hero-09-cleaning-desktop",
+      "src": "/images/hero/hero-09-cleaning-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 09 cleaning (ديسكتوب)",
+      "labelEn": "Hero 09 Cleaning Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-10-appliance",
+      "src": "/images/hero/hero-10-appliance.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو أجهزة",
+      "labelEn": "Hero Appliance",
+      "hidden": false
+    },
+    {
+      "id": "hero-10-gypsum",
+      "src": "/images/hero/hero-10-gypsum.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 10 gypsum",
+      "labelEn": "Hero 10 Gypsum",
+      "hidden": false
+    },
+    {
+      "id": "hero-10-gypsum-desktop",
+      "src": "/images/hero/hero-10-gypsum-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 10 gypsum (ديسكتوب)",
+      "labelEn": "Hero 10 Gypsum Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-11-contracting",
+      "src": "/images/hero/hero-11-contracting.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 11 contracting",
+      "labelEn": "Hero 11 Contracting",
+      "hidden": false
+    },
+    {
+      "id": "hero-11-contracting-desktop",
+      "src": "/images/hero/hero-11-contracting-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 11 contracting (ديسكتوب)",
+      "labelEn": "Hero 11 Contracting Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-11-facility",
+      "src": "/images/hero/hero-11-facility.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو مرافق",
+      "labelEn": "Hero Facility",
+      "hidden": false
+    },
+    {
+      "id": "hero-12-electrical",
+      "src": "/images/hero/hero-12-electrical.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو كهرباء",
+      "labelEn": "Hero Electrical",
+      "hidden": false
+    },
+    {
+      "id": "hero-12-marble",
+      "src": "/images/hero/hero-12-marble.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 12 marble",
+      "labelEn": "Hero 12 Marble",
+      "hidden": false
+    },
+    {
+      "id": "hero-12-marble-desktop",
+      "src": "/images/hero/hero-12-marble-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 12 marble (ديسكتوب)",
+      "labelEn": "Hero 12 Marble Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-13-landscaping",
+      "src": "/images/hero/hero-13-landscaping.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو حدائق",
+      "labelEn": "Hero Landscaping",
+      "hidden": false
+    },
+    {
+      "id": "hero-13-landscaping-desktop",
+      "src": "/images/hero/hero-13-landscaping-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 13 landscaping (ديسكتوب)",
+      "labelEn": "Hero 13 Landscaping Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-14-leak",
+      "src": "/images/hero/hero-14-leak.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 14 leak",
+      "labelEn": "Hero 14 Leak",
+      "hidden": false
+    },
+    {
+      "id": "hero-14-leak-desktop",
+      "src": "/images/hero/hero-14-leak-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 14 leak (ديسكتوب)",
+      "labelEn": "Hero 14 Leak Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-14-storage",
+      "src": "/images/hero/hero-14-storage.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تخزين",
+      "labelEn": "Hero Storage",
+      "hidden": false
+    },
+    {
+      "id": "hero-15-office-move",
+      "src": "/images/hero/hero-15-office-move.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو نقل مكاتب",
+      "labelEn": "Hero Office Move",
+      "hidden": false
+    },
+    {
+      "id": "hero-15-renovation",
+      "src": "/images/hero/hero-15-renovation.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 15 renovation",
+      "labelEn": "Hero 15 Renovation",
+      "hidden": false
+    },
+    {
+      "id": "hero-15-renovation-desktop",
+      "src": "/images/hero/hero-15-renovation-desktop.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو 15 renovation (ديسكتوب)",
+      "labelEn": "Hero 15 Renovation Desktop",
+      "hidden": false
+    },
+    {
+      "id": "hero-16-assembly",
+      "src": "/images/hero/hero-16-assembly.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تركيب أثاث",
+      "labelEn": "Hero Assembly",
+      "hidden": false
+    },
+    {
+      "id": "hero-17-packing",
+      "src": "/images/hero/hero-17-packing.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تغليف",
+      "labelEn": "Hero Packing",
+      "hidden": false
+    },
+    {
+      "id": "hero-18-moving",
+      "src": "/images/hero/hero-18-moving.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو نقل عفش",
+      "labelEn": "Hero Moving",
+      "hidden": false
+    },
+    {
+      "id": "hero-19-maintenance",
+      "src": "/images/hero/hero-19-maintenance.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو صيانة",
+      "labelEn": "Hero Maintenance",
+      "hidden": false
+    },
+    {
+      "id": "hero-20-window-clean",
+      "src": "/images/hero/hero-20-window-clean.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تنظيف نوافذ",
+      "labelEn": "Hero Window Clean",
+      "hidden": false
+    },
+    {
+      "id": "hero-21-upholstery",
+      "src": "/images/hero/hero-21-upholstery.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تنظيف مفروشات",
+      "labelEn": "Hero Upholstery",
+      "hidden": false
+    },
+    {
+      "id": "hero-22-office-clean",
+      "src": "/images/hero/hero-22-office-clean.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تنظيف مكاتب",
+      "labelEn": "Hero Office Clean",
+      "hidden": false
+    },
+    {
+      "id": "hero-23-ac",
+      "src": "/images/hero/hero-23-ac.jpg",
+      "group": "hero",
+      "groupAr": "هيرو",
+      "groupEn": "Hero",
+      "labelAr": "هيرو تكييف",
+      "labelEn": "Hero AC",
+      "hidden": false
+    },
+    {
+      "id": "home-cleaning",
+      "src": "/images/services/home-cleaning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنظيف المنازل",
+      "labelEn": "Home Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "jeddah",
+      "src": "/images/cities/jeddah.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "جدة",
+      "labelEn": "Jeddah",
+      "hidden": false
+    },
+    {
+      "id": "landscaping",
+      "src": "/images/services/landscaping.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنسيق الحدائق",
+      "labelEn": "Landscaping",
+      "hidden": false
+    },
+    {
+      "id": "leak-detection",
+      "src": "/images/services/leak-detection.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "كشف التسربات",
+      "labelEn": "Leak Detection",
+      "hidden": false
+    },
+    {
+      "id": "logo",
+      "src": "/logo.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "شعار الدائرة",
+      "labelEn": "Logo",
+      "hidden": false
+    },
+    {
+      "id": "logo-header",
+      "src": "/logo-header.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "logo-header",
+      "labelEn": "Logo Header",
+      "hidden": false
+    },
+    {
+      "id": "logo-light",
+      "src": "/logo-light.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "logo-light",
+      "labelEn": "Logo Light",
+      "hidden": false
+    },
+    {
+      "id": "logo-lockup",
+      "src": "/logo-lockup.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "شعار كامل",
+      "labelEn": "Logo Lockup",
+      "hidden": false
+    },
+    {
+      "id": "logo-lockup-dark",
+      "src": "/logo-lockup-dark.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "شعار داكن",
+      "labelEn": "Logo Lockup Dark",
+      "hidden": false
+    },
+    {
+      "id": "logo-lockup-light",
+      "src": "/logo-lockup-light.png",
+      "group": "brand",
+      "groupAr": "الهوية",
+      "groupEn": "Brand",
+      "labelAr": "شعار فاتح",
+      "labelEn": "Logo Lockup Light",
+      "hidden": false
+    },
+    {
+      "id": "madinah",
+      "src": "/images/cities/madinah.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "المدينة المنورة",
+      "labelEn": "Madinah",
+      "hidden": false
+    },
+    {
+      "id": "makkah",
+      "src": "/images/cities/makkah.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "مكة المكرمة",
+      "labelEn": "Makkah",
+      "hidden": false
+    },
+    {
+      "id": "office-cleaning",
+      "src": "/images/services/office-cleaning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنظيف المكاتب",
+      "labelEn": "Office Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "office-relocation",
+      "src": "/images/services/office-relocation.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "نقل المكاتب",
+      "labelEn": "Office Relocation",
+      "hidden": false
+    },
+    {
+      "id": "packing",
+      "src": "/images/services/packing.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "التغليف",
+      "labelEn": "Packing",
+      "hidden": false
+    },
+    {
+      "id": "painting",
+      "src": "/images/services/painting.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "الدهانات",
+      "labelEn": "Painting",
+      "hidden": false
+    },
+    {
+      "id": "pest-control",
+      "src": "/images/services/pest-control.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "مكافحة الحشرات",
+      "labelEn": "Pest Control",
+      "hidden": false
+    },
+    {
+      "id": "plumbing",
+      "src": "/images/services/plumbing.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "السباكة",
+      "labelEn": "Plumbing",
+      "hidden": false
+    },
+    {
+      "id": "post-construction-cleaning",
+      "src": "/images/services/post-construction-cleaning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنظيف بعد التشطيب",
+      "labelEn": "Post Construction Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "renovation",
+      "src": "/images/services/renovation.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "الترميم",
+      "labelEn": "Renovation",
+      "hidden": false
+    },
+    {
+      "id": "riyadh",
+      "src": "/images/cities/riyadh.jpg",
+      "group": "cities",
+      "groupAr": "المدن",
+      "groupEn": "Cities",
+      "labelAr": "الرياض",
+      "labelEn": "Riyadh",
+      "hidden": false
+    },
+    {
+      "id": "storage",
+      "src": "/images/services/storage.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "التخزين",
+      "labelEn": "Storage",
+      "hidden": false
+    },
+    {
+      "id": "team-01-villas",
+      "src": "/images/team/team-01-villas.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 01 villas",
+      "labelEn": "Workers 01 Villas",
+      "hidden": false
+    },
+    {
+      "id": "team-02-apartment",
+      "src": "/images/team/team-02-apartment.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 02 apartment",
+      "labelEn": "Workers 02 Apartment",
+      "hidden": false
+    },
+    {
+      "id": "team-03-truck",
+      "src": "/images/team/team-03-truck.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 03 truck",
+      "labelEn": "Workers 03 Truck",
+      "hidden": false
+    },
+    {
+      "id": "team-04-riyadh",
+      "src": "/images/team/team-04-riyadh.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 04 riyadh",
+      "labelEn": "Workers 04 Riyadh",
+      "hidden": false
+    },
+    {
+      "id": "team-05-corniche",
+      "src": "/images/team/team-05-corniche.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 05 corniche",
+      "labelEn": "Workers 05 Corniche",
+      "hidden": false
+    },
+    {
+      "id": "team-06-electrical",
+      "src": "/images/team/team-06-electrical.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 06 electrical",
+      "labelEn": "Workers 06 Electrical",
+      "hidden": false
+    },
+    {
+      "id": "team-07-balad",
+      "src": "/images/team/team-07-balad.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 07 balad",
+      "labelEn": "Workers 07 Balad",
+      "hidden": false
+    },
+    {
+      "id": "team-08-makkah",
+      "src": "/images/team/team-08-makkah.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 08 makkah",
+      "labelEn": "Workers 08 Makkah",
+      "hidden": false
+    },
+    {
+      "id": "team-09-technician",
+      "src": "/images/team/team-09-technician.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "عمال 09 technician",
+      "labelEn": "Workers 09 Technician",
+      "hidden": false
+    },
+    {
+      "id": "team-trades-group",
+      "src": "/images/team/team-trades-group.jpg",
+      "group": "team",
+      "groupAr": "عمال المهن",
+      "groupEn": "Trade workers",
+      "labelAr": "صورة توضيحية للمهن",
+      "labelEn": "Illustrative trades group",
+      "hidden": false
+    },
+    {
+      "id": "upholstery-cleaning",
+      "src": "/images/services/upholstery-cleaning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنظيف المفروشات",
+      "labelEn": "Upholstery Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "water-tank-cleaning",
+      "src": "/images/services/water-tank-cleaning.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "تنظيف الخزانات",
+      "labelEn": "Water Tank Cleaning",
+      "hidden": false
+    },
+    {
+      "id": "waterproofing",
+      "src": "/images/services/waterproofing.jpg",
+      "group": "services",
+      "groupAr": "المهن",
+      "groupEn": "Services",
+      "labelAr": "العزل",
+      "labelEn": "Waterproofing",
+      "hidden": false
+    }
+  ]
+}
