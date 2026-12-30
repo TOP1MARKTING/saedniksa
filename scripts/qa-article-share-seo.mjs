@@ -1,9 +1,23 @@
 import { readFileSync } from 'node:fs'
-import handler from '../api/blog-ssr.js'
+import handler, { relatedArticlesFor } from '../api/blog-ssr.js'
 import { articleSeoTitle, articleSeoDescription } from './lib/seo-catalog.mjs'
+import { publicGeneratedArticles } from './lib/cms-snapshot.mjs'
 
 const snapshot = JSON.parse(readFileSync('src/data/generated/articles.json', 'utf8'))
-const articles = (snapshot.articles || []).filter((a) => a.status !== 'draft' && a.slug)
+const articles = publicGeneratedArticles(snapshot.articles)
+
+const related = relatedArticlesFor(
+  { slug: 'current', serviceSlug: 'air-conditioning' },
+  [
+    { slug: 'published-same', status: 'published', serviceSlug: 'air-conditioning' },
+    { slug: 'draft-same', status: 'draft', serviceSlug: 'air-conditioning' },
+    { slug: 'unknown-status', serviceSlug: 'air-conditioning' },
+    { slug: 'published-other', status: 'published', serviceSlug: 'painting' },
+  ],
+)
+if (related.map((article) => article.slug).join(',') !== 'published-same,published-other') {
+  throw new Error('Public related article list must include only explicitly published rows')
+}
 
 function pick(html, re) {
   return html.match(re)?.[1] || ''

@@ -49,7 +49,13 @@ export function loadGeneratedServices(root) {
 
 export function loadGeneratedArticles(root) {
   const payload = readJson(join(root, 'src/data/generated/articles.json'))
-  return Array.isArray(payload.articles) ? payload.articles : []
+  return publicGeneratedArticles(payload.articles)
+}
+
+export function publicGeneratedArticles(articles) {
+  return Array.isArray(articles)
+    ? articles.filter((article) => article.slug && article.status === 'published')
+    : []
 }
 
 export function loadGeneratedMedia(root) {

@@ -142,7 +142,7 @@ function mapGeneratedArticles(
         category: a.category || 'trades',
         author: a.author || '',
         tags: a.tags || a.serviceSlug || '',
-        status: a.status === 'draft' ? 'draft' : 'published',
+        status: a.status === 'published' ? 'published' : 'draft',
         featured: Boolean(a.featured),
         metaTitleAr: a.metaTitleAr || '',
         metaDescriptionAr: a.metaDescriptionAr || '',

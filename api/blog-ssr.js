@@ -42,12 +42,12 @@ function loadSnapshotArticles() {
   return []
 }
 
-function relatedArticlesFor(article, pool) {
+export function relatedArticlesFor(article, pool) {
   const sameService = pool.filter(
     (a) =>
       a.slug &&
       a.slug !== article.slug &&
-      a.status !== 'draft' &&
+      a.status === 'published' &&
       a.serviceSlug &&
       a.serviceSlug === article.serviceSlug,
   )
@@ -55,7 +55,7 @@ function relatedArticlesFor(article, pool) {
     (a) =>
       a.slug &&
       a.slug !== article.slug &&
-      a.status !== 'draft' &&
+      a.status === 'published' &&
       !sameService.some((s) => s.slug === a.slug),
   )
   return [...sameService, ...rest].slice(0, 2)
